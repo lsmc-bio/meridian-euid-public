@@ -139,7 +139,9 @@ def assert_registered_domain(
         policy["status"] != "reserved"
         or reserved_for != os.environ.get("MERIDIAN_M_RESERVED_HOLDER")
     ):
-        raise EUIDGovernanceError("M requires the installation’s explicit reserved holder")
+        raise EUIDGovernanceError(
+            "M requires the installation’s explicit reserved holder"
+        )
     if environment.casefold() not in ("prod", "production") and (
         site == "M" or policy.get("non_production_policy") == "triple_approval_required"
     ):

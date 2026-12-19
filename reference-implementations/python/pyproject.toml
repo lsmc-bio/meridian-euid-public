@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools_scm>=8.0,<10"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meridian-euid"
+dynamic = ["version"]
+description = "Base23 laboratory identifier codec and allocation policy for Meridian EUID specification 2.0.0."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Meridian contributors" }]
+keywords = ["euid", "identifier", "checksum", "base23", "barcode", "label"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+meridian-euid = "meridian_euid.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "build>=1.0",
+    "twine>=5.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.package-data]
+meridian_euid = ["py.typed"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["meridian_euid*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["meridian_euid"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 75
+show_missing = true
+
+[tool.setuptools_scm]
+root = "../.."
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
+# NOTE: write_to is intentionally omitted. setuptools_scm's write_to resolves
+# paths relative to root, which breaks builds when pyproject.toml lives in a
+# subdirectory (root = "../.."). The version is embedded in wheel metadata
+# automatically; __init__.py reads it via importlib.metadata at runtime.

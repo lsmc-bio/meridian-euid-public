@@ -1,0 +1,3 @@
+include LICENSE
+include meridian_euid/py.typed
+recursive-include tests *.py *.json

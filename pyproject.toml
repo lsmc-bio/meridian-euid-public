@@ -1,0 +1,35 @@
+# Repository-level metadata for the Meridian EUID specification repo.
+# The published Python package remains under reference-implementations/python.
+
+[build-system]
+requires = ["setuptools>=69", "setuptools_scm>=8.0,<10"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meridian-euid-spec"
+dynamic = ["version"]
+description = "Specification, shared test vectors, and the Python reference implementation for Meridian Enterprise Unique Identifiers (EUIDs)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Meridian contributors" }]
+license = "CC-BY-4.0"
+license-files = ["LICENSE-SPEC"]
+keywords = ["euid", "identifier", "specification", "test-vectors", "base23", "barcode", "label"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools_scm]
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
+
+[tool.meridian-euid]
+python_reference_implementation = "reference-implementations/python"
+spec_version = "2.0.0"
+shared_test_vectors = "test-vectors"
